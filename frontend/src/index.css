@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F4F6FB] text-slate-900 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-200;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/95 dark:bg-navy-900/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.07] rounded-2xl shadow-card-light dark:shadow-card;
+  }
+
+  .gradient-mesh {
+    background-image:
+      radial-gradient(at 10% 10%, rgba(124, 58, 237, 0.22) 0px, transparent 50%),
+      radial-gradient(at 90% 15%, rgba(79, 70, 229, 0.18) 0px, transparent 50%),
+      radial-gradient(at 50% 95%, rgba(16, 185, 129, 0.10) 0px, transparent 50%);
+  }
+
+  .btn-gradient {
+    @apply bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 bg-[length:200%_100%] hover:bg-right text-white shadow-glow transition-all duration-300;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Refined custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700/70 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}
+
+/* Recharts tooltip styling reset */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
